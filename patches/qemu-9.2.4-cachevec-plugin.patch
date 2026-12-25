@@ -1,0 +1,406 @@
+diff --git a/contrib/plugins/cachevec.c b/contrib/plugins/cachevec.c
+new file mode 100644
+index 0000000..dbe0b7d
+--- /dev/null
++++ b/contrib/plugins/cachevec.c
+@@ -0,0 +1,390 @@
++/*
++ * cachevec - per-interval L1I/L1D/L2 cache statistics for SimPoint-style analysis.
++ *
++ * Combines the cache simulation from cache.c with the periodic interval
++ * mechanism from bbv.c. At every `interval` instructions, the plugin dumps
++ * the current accumulated L1-I / L1-D / L2 access and miss counts to a CSV
++ * file and resets the counters. Designed to feed cache miss density into
++ * SimPoint's clustering features.
++ *
++ * Usage:
++ *   qemu-... -plugin libcachevec.so,\
++ *     iblksize=64,iassoc=4,icachesize=32768,\
++ *     dblksize=64,dassoc=8,dcachesize=32768,\
++ *     l2blksize=64,l2assoc=8,l2cachesize=262144,\
++ *     interval=100000000,outfile=cachevec.csv
++ *
++ * Output CSV columns:
++ *   interval_idx, l1i_acc, l1i_miss, l1d_acc, l1d_miss, l2_acc, l2_miss
++ *
++ * License: GNU GPL, version 2 or later.
++ */
++
++#include <inttypes.h>
++#include <stdio.h>
++#include <glib.h>
++
++#include <qemu-plugin.h>
++
++#define STRTOLL(x) g_ascii_strtoll(x, NULL, 10)
++
++QEMU_PLUGIN_EXPORT int qemu_plugin_version = QEMU_PLUGIN_VERSION;
++
++static enum qemu_plugin_mem_rw rw = QEMU_PLUGIN_MEM_RW;
++
++/* --- cache-line tag-based simulator (from cache.c, slimmed) --- */
++
++typedef struct {
++    uint64_t tag;
++    bool valid;
++} CacheBlock;
++
++typedef struct {
++    CacheBlock *blocks;
++    uint64_t *priorities;   /* LRU priorities (smaller = older) */
++    uint64_t lru_gen_counter;
++} CacheSet;
++
++typedef struct {
++    CacheSet *sets;
++    int num_sets;
++    int cachesize;
++    int assoc;
++    int blksize_shift;
++    uint64_t set_mask;
++    uint64_t tag_mask;
++} Cache;
++
++static int pow_of_two(int num)
++{
++    g_assert((num & (num - 1)) == 0);
++    int ret = 0;
++    while (num /= 2) {
++        ret++;
++    }
++    return ret;
++}
++
++static Cache *cache_init(int blksize, int assoc, int cachesize)
++{
++    Cache *cache = g_new0(Cache, 1);
++    int blksize_shift = pow_of_two(blksize);
++    int total_blocks = cachesize / blksize;
++    cache->assoc = assoc;
++    cache->cachesize = cachesize;
++    cache->num_sets = total_blocks / assoc;
++    cache->blksize_shift = blksize_shift;
++    cache->set_mask = ((uint64_t)cache->num_sets - 1) << blksize_shift;
++    cache->tag_mask = ~(cache->set_mask | ((1UL << blksize_shift) - 1));
++    cache->sets = g_new0(CacheSet, cache->num_sets);
++    for (int i = 0; i < cache->num_sets; i++) {
++        cache->sets[i].blocks = g_new0(CacheBlock, assoc);
++        cache->sets[i].priorities = g_new0(uint64_t, assoc);
++        cache->sets[i].lru_gen_counter = 0;
++    }
++    return cache;
++}
++
++static void cache_destroy(Cache *cache)
++{
++    for (int i = 0; i < cache->num_sets; i++) {
++        g_free(cache->sets[i].blocks);
++        g_free(cache->sets[i].priorities);
++    }
++    g_free(cache->sets);
++    g_free(cache);
++}
++
++static inline uint64_t extract_tag(Cache *cache, uint64_t addr)
++{
++    return addr & cache->tag_mask;
++}
++
++static inline uint64_t extract_set(Cache *cache, uint64_t addr)
++{
++    return (addr & cache->set_mask) >> cache->blksize_shift;
++}
++
++/* Returns true on hit, false on miss. Inserts block on miss (LRU eviction). */
++static bool cache_access(Cache *cache, uint64_t addr)
++{
++    uint64_t tag = extract_tag(cache, addr);
++    uint64_t set_idx = extract_set(cache, addr);
++    CacheSet *set = &cache->sets[set_idx];
++
++    /* Lookup */
++    int hit_blk = -1;
++    for (int i = 0; i < cache->assoc; i++) {
++        if (set->blocks[i].valid && set->blocks[i].tag == tag) {
++            hit_blk = i;
++            break;
++        }
++    }
++
++    set->lru_gen_counter++;
++
++    if (hit_blk >= 0) {
++        set->priorities[hit_blk] = set->lru_gen_counter;
++        return true;
++    }
++
++    /* Miss: find LRU block (oldest priority or invalid slot) */
++    int victim = 0;
++    uint64_t min_prio = set->priorities[0];
++    for (int i = 0; i < cache->assoc; i++) {
++        if (!set->blocks[i].valid) {
++            victim = i;
++            break;
++        }
++        if (set->priorities[i] < min_prio) {
++            min_prio = set->priorities[i];
++            victim = i;
++        }
++    }
++    set->blocks[victim].valid = true;
++    set->blocks[victim].tag = tag;
++    set->priorities[victim] = set->lru_gen_counter;
++    return false;
++}
++
++/* --- plugin state --- */
++
++static GMutex cache_lock;
++static Cache *l1_icache;
++static Cache *l1_dcache;
++static Cache *l2_cache;
++
++/* Per-interval (and total) counters */
++static uint64_t int_l1i_acc, int_l1i_miss;
++static uint64_t int_l1d_acc, int_l1d_miss;
++static uint64_t int_l2_acc, int_l2_miss;
++static uint64_t total_l1i_acc, total_l1i_miss;
++static uint64_t total_l1d_acc, total_l1d_miss;
++static uint64_t total_l2_acc, total_l2_miss;
++
++/* Interval mechanism (from bbv.c) */
++static uint64_t interval = 100000000;
++static char *outfile_name;
++static FILE *outfile_fp;
++static uint64_t interval_idx;
++
++static struct qemu_plugin_scoreboard *vcpus_scb;
++typedef struct {
++    uint64_t count;
++} VcpuCount;
++
++static qemu_plugin_u64 count_u64(void)
++{
++    return qemu_plugin_scoreboard_u64_in_struct(vcpus_scb, VcpuCount, count);
++}
++
++/* Memory access callback: simulate all 3 levels */
++static void vcpu_mem_access(unsigned int vcpu_index,
++                            qemu_plugin_meminfo_t info,
++                            uint64_t vaddr, void *userdata)
++{
++    g_mutex_lock(&cache_lock);
++
++    /* L1-D access for memory operations */
++    int_l1d_acc++;
++    bool l1d_hit = cache_access(l1_dcache, vaddr);
++    if (!l1d_hit) {
++        int_l1d_miss++;
++        /* On L1-D miss, check L2 */
++        int_l2_acc++;
++        bool l2_hit = cache_access(l2_cache, vaddr);
++        if (!l2_hit) {
++            int_l2_miss++;
++        }
++    }
++
++    g_mutex_unlock(&cache_lock);
++}
++
++/* Instruction-fetch callback: simulate L1-I, then L2 on miss */
++static void vcpu_insn_exec(unsigned int vcpu_index, void *userdata)
++{
++    uint64_t insn_addr = (uint64_t)(uintptr_t)userdata;
++
++    g_mutex_lock(&cache_lock);
++
++    int_l1i_acc++;
++    bool l1i_hit = cache_access(l1_icache, insn_addr);
++    if (!l1i_hit) {
++        int_l1i_miss++;
++        int_l2_acc++;
++        bool l2_hit = cache_access(l2_cache, insn_addr);
++        if (!l2_hit) {
++            int_l2_miss++;
++        }
++    }
++
++    g_mutex_unlock(&cache_lock);
++}
++
++/* Interval boundary: dump and reset */
++static void vcpu_interval_exec(unsigned int vcpu_index, void *udata)
++{
++    VcpuCount *vc = qemu_plugin_scoreboard_find(vcpus_scb, vcpu_index);
++    vc->count -= interval;
++
++    g_mutex_lock(&cache_lock);
++
++    /* Accumulate to totals before resetting */
++    total_l1i_acc  += int_l1i_acc;
++    total_l1i_miss += int_l1i_miss;
++    total_l1d_acc  += int_l1d_acc;
++    total_l1d_miss += int_l1d_miss;
++    total_l2_acc   += int_l2_acc;
++    total_l2_miss  += int_l2_miss;
++
++    if (outfile_fp) {
++        fprintf(outfile_fp,
++                "%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64
++                ",%" PRIu64 ",%" PRIu64 "\n",
++                interval_idx,
++                int_l1i_acc, int_l1i_miss,
++                int_l1d_acc, int_l1d_miss,
++                int_l2_acc,  int_l2_miss);
++        fflush(outfile_fp);
++    }
++    interval_idx++;
++    int_l1i_acc = int_l1i_miss = 0;
++    int_l1d_acc = int_l1d_miss = 0;
++    int_l2_acc  = int_l2_miss  = 0;
++
++    g_mutex_unlock(&cache_lock);
++}
++
++/* Per-instruction TB translation hook: register memory + insn callbacks */
++static void vcpu_tb_trans(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
++{
++    size_t n_insns = qemu_plugin_tb_n_insns(tb);
++    for (size_t i = 0; i < n_insns; i++) {
++        struct qemu_plugin_insn *insn = qemu_plugin_tb_get_insn(tb, i);
++        uint64_t insn_addr = qemu_plugin_insn_vaddr(insn);
++
++        /* Track memory access for cache simulation */
++        qemu_plugin_register_vcpu_mem_cb(insn, vcpu_mem_access,
++                                         QEMU_PLUGIN_CB_NO_REGS, rw, NULL);
++
++        /* Track instruction fetch for L1-I */
++        qemu_plugin_register_vcpu_insn_exec_cb(insn, vcpu_insn_exec,
++                                               QEMU_PLUGIN_CB_NO_REGS,
++                                               (void *)(uintptr_t)insn_addr);
++    }
++
++    /* Increment per-vcpu instruction counter (shared with bbv.c approach) */
++    qemu_plugin_register_vcpu_tb_exec_inline_per_vcpu(
++        tb, QEMU_PLUGIN_INLINE_ADD_U64, count_u64(), n_insns);
++
++    /* Schedule interval boundary callback */
++    qemu_plugin_register_vcpu_tb_exec_cond_cb(
++        tb, vcpu_interval_exec, QEMU_PLUGIN_CB_NO_REGS,
++        QEMU_PLUGIN_COND_GE, count_u64(), interval, NULL);
++}
++
++static void plugin_exit(qemu_plugin_id_t id, void *p)
++{
++    /* Flush the (partial) final interval */
++    g_mutex_lock(&cache_lock);
++    if (outfile_fp && (int_l1i_acc | int_l1d_acc | int_l2_acc)) {
++        fprintf(outfile_fp,
++                "%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64
++                ",%" PRIu64 ",%" PRIu64 "\n",
++                interval_idx,
++                int_l1i_acc, int_l1i_miss,
++                int_l1d_acc, int_l1d_miss,
++                int_l2_acc,  int_l2_miss);
++        total_l1i_acc  += int_l1i_acc;
++        total_l1i_miss += int_l1i_miss;
++        total_l1d_acc  += int_l1d_acc;
++        total_l1d_miss += int_l1d_miss;
++        total_l2_acc   += int_l2_acc;
++        total_l2_miss  += int_l2_miss;
++    }
++    if (outfile_fp) {
++        fclose(outfile_fp);
++        outfile_fp = NULL;
++    }
++    g_mutex_unlock(&cache_lock);
++
++    /* Print totals to stderr for sanity check */
++    fprintf(stderr,
++            "[cachevec] Totals: intervals=%" PRIu64 " l1i=%" PRIu64 "/%"
++            PRIu64 " l1d=%" PRIu64 "/%" PRIu64 " l2=%" PRIu64 "/%" PRIu64 "\n",
++            interval_idx,
++            total_l1i_miss, total_l1i_acc,
++            total_l1d_miss, total_l1d_acc,
++            total_l2_miss, total_l2_acc);
++
++    if (l1_icache) cache_destroy(l1_icache);
++    if (l1_dcache) cache_destroy(l1_dcache);
++    if (l2_cache)  cache_destroy(l2_cache);
++    if (vcpus_scb) qemu_plugin_scoreboard_free(vcpus_scb);
++    g_free(outfile_name);
++}
++
++QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id,
++                                           const qemu_info_t *info,
++                                           int argc, char **argv)
++{
++    /* Defaults: 32KB L1-I, 32KB L1-D (8-way, 64B line), 256KB L2 (8-way, 64B) */
++    int l1i_blk = 64, l1i_assoc = 8, l1i_size = 32 * 1024;
++    int l1d_blk = 64, l1d_assoc = 8, l1d_size = 32 * 1024;
++    int l2_blk  = 64, l2_assoc  = 8, l2_size  = 256 * 1024;
++
++    for (int i = 0; i < argc; i++) {
++        char *opt = argv[i];
++        g_auto(GStrv) tokens = g_strsplit(opt, "=", 2);
++        if (g_strcmp0(tokens[0], "iblksize") == 0)        l1i_blk   = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "iassoc") == 0)     l1i_assoc = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "icachesize") == 0) l1i_size  = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "dblksize") == 0)   l1d_blk   = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "dassoc") == 0)     l1d_assoc = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "dcachesize") == 0) l1d_size  = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "l2blksize") == 0)  l2_blk    = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "l2assoc") == 0)    l2_assoc  = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "l2cachesize") == 0) l2_size  = STRTOLL(tokens[1]);
++        else if (g_strcmp0(tokens[0], "interval") == 0)
++            interval = g_ascii_strtoull(tokens[1], NULL, 10);
++        else if (g_strcmp0(tokens[0], "outfile") == 0) {
++            outfile_name = tokens[1];
++            tokens[1] = NULL;
++        } else {
++            fprintf(stderr, "[cachevec] unknown option: %s\n", opt);
++            return -1;
++        }
++    }
++
++    if (!outfile_name) {
++        fprintf(stderr, "[cachevec] outfile=<path> is required\n");
++        return -1;
++    }
++
++    outfile_fp = fopen(outfile_name, "w");
++    if (!outfile_fp) {
++        fprintf(stderr, "[cachevec] cannot open outfile: %s\n", outfile_name);
++        return -1;
++    }
++    fprintf(outfile_fp, "interval_idx,l1i_acc,l1i_miss,l1d_acc,l1d_miss,l2_acc,l2_miss\n");
++
++    l1_icache = cache_init(l1i_blk, l1i_assoc, l1i_size);
++    l1_dcache = cache_init(l1d_blk, l1d_assoc, l1d_size);
++    l2_cache  = cache_init(l2_blk,  l2_assoc,  l2_size);
++
++    vcpus_scb = qemu_plugin_scoreboard_new(sizeof(VcpuCount));
++
++    qemu_plugin_register_vcpu_tb_trans_cb(id, vcpu_tb_trans);
++    qemu_plugin_register_atexit_cb(id, plugin_exit, NULL);
++
++    fprintf(stderr,
++            "[cachevec] L1-I: %dKB %d-way %dB line | "
++            "L1-D: %dKB %d-way %dB line | "
++            "L2: %dKB %d-way %dB line | interval=%" PRIu64 "\n",
++            l1i_size/1024, l1i_assoc, l1i_blk,
++            l1d_size/1024, l1d_assoc, l1d_blk,
++            l2_size/1024,  l2_assoc,  l2_blk,
++            interval);
++    return 0;
++}
+diff --git a/contrib/plugins/meson.build b/contrib/plugins/meson.build
+index 63a32c2..469c36a 100644
+--- a/contrib/plugins/meson.build
++++ b/contrib/plugins/meson.build
+@@ -1,4 +1,4 @@
+-contrib_plugins = ['bbv', 'cache', 'cflow', 'drcov', 'execlog', 'hotblocks',
++contrib_plugins = ['bbv', 'cache', 'cachevec', 'cflow', 'drcov', 'execlog', 'hotblocks',
+                    'hotpages', 'howvec', 'hwprofile', 'ips', 'stoptrigger']
+ if host_os != 'windows'
+   # lockstep uses socket.h

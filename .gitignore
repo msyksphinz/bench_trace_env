@@ -1,5 +1,5 @@
 .build_qemu
-qemu-*
+/qemu-*
 spec2006_work/.prepare_spec2006
 spec2006_work/spec2006_installed/
 spec2006_work/results/
