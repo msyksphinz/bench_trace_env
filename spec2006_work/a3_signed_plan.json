@@ -1,0 +1,2451 @@
+{
+  "1": [
+    {
+      "cid": 2,
+      "members": 122,
+      "rep_sp": 359,
+      "rep_l2": 87179,
+      "sub_members_counts": [
+        66,
+        28,
+        28
+      ],
+      "sub_reps": [
+        272,
+        570,
+        129
+      ],
+      "signed_impact": 5595036500.0
+    },
+    {
+      "cid": 12,
+      "members": 22,
+      "rep_sp": 312,
+      "rep_l2": 243055,
+      "sub_members_counts": [
+        14,
+        4,
+        4
+      ],
+      "sub_reps": [
+        697,
+        498,
+        226
+      ],
+      "signed_impact": 1232566800.0
+    },
+    {
+      "cid": 8,
+      "members": 27,
+      "rep_sp": 322,
+      "rep_l2": 576771,
+      "sub_members_counts": [
+        13,
+        8,
+        6
+      ],
+      "sub_reps": [
+        306,
+        32,
+        568
+      ],
+      "signed_impact": 980394900.0
+    },
+    {
+      "cid": 10,
+      "members": 44,
+      "rep_sp": 317,
+      "rep_l2": 33680,
+      "sub_members_counts": [
+        39,
+        3,
+        2
+      ],
+      "sub_reps": [
+        317,
+        310,
+        148
+      ],
+      "signed_impact": 897584300.0
+    },
+    {
+      "cid": 13,
+      "members": 22,
+      "rep_sp": 4,
+      "rep_l2": 992556,
+      "sub_members_counts": [
+        8,
+        11,
+        3
+      ],
+      "sub_reps": [
+        362,
+        277,
+        278
+      ],
+      "signed_impact": 338742900.00000006
+    },
+    {
+      "cid": 6,
+      "members": 85,
+      "rep_sp": 470,
+      "rep_l2": 40721,
+      "sub_members_counts": [
+        76,
+        8,
+        1
+      ],
+      "sub_reps": [
+        695,
+        465,
+        223
+      ],
+      "signed_impact": 232103100.0
+    },
+    {
+      "cid": 3,
+      "members": 13,
+      "rep_sp": 17,
+      "rep_l2": 28548,
+      "sub_members_counts": [
+        10,
+        2,
+        1
+      ],
+      "sub_reps": [
+        374,
+        15,
+        21
+      ],
+      "signed_impact": 202512400.0
+    },
+    {
+      "cid": 11,
+      "members": 18,
+      "rep_sp": 22,
+      "rep_l2": 183676,
+      "sub_members_counts": [
+        12,
+        5,
+        1
+      ],
+      "sub_reps": [
+        24,
+        386,
+        379
+      ],
+      "signed_impact": 199202000.0
+    },
+    {
+      "cid": 4,
+      "members": 75,
+      "rep_sp": 454,
+      "rep_l2": 15955,
+      "sub_members_counts": [
+        69,
+        3,
+        3
+      ],
+      "sub_reps": [
+        62,
+        452,
+        73
+      ],
+      "signed_impact": 155273100.0
+    },
+    {
+      "cid": 15,
+      "members": 8,
+      "rep_sp": 35,
+      "rep_l2": 78267,
+      "sub_members_counts": [
+        4,
+        2,
+        2
+      ],
+      "sub_reps": [
+        35,
+        34,
+        36
+      ],
+      "signed_impact": 49077200.0
+    },
+    {
+      "cid": 5,
+      "members": 56,
+      "rep_sp": 437,
+      "rep_l2": 14710,
+      "sub_members_counts": [
+        51,
+        4,
+        1
+      ],
+      "sub_reps": [
+        438,
+        401,
+        417
+      ],
+      "signed_impact": 44305800.0
+    },
+    {
+      "cid": 7,
+      "members": 105,
+      "rep_sp": 552,
+      "rep_l2": 406388,
+      "sub_members_counts": [
+        53,
+        50,
+        2
+      ],
+      "sub_reps": [
+        182,
+        561,
+        208
+      ],
+      "signed_impact": -12772600.00000009
+    },
+    {
+      "cid": 14,
+      "members": 20,
+      "rep_sp": 482,
+      "rep_l2": 3602947,
+      "sub_members_counts": [
+        3,
+        13,
+        4
+      ],
+      "sub_reps": [
+        565,
+        508,
+        126
+      ],
+      "signed_impact": -363444499.9999999
+    },
+    {
+      "cid": 0,
+      "members": 30,
+      "rep_sp": 635,
+      "rep_l2": 10677387,
+      "sub_members_counts": [
+        5,
+        8,
+        17
+      ],
+      "sub_reps": [
+        293,
+        287,
+        632
+      ],
+      "signed_impact": -522061699.9999989
+    },
+    {
+      "cid": 1,
+      "members": 11,
+      "rep_sp": 228,
+      "rep_l2": 2966845,
+      "sub_members_counts": [
+        3,
+        2,
+        6
+      ],
+      "sub_reps": [
+        350,
+        124,
+        222
+      ],
+      "signed_impact": -563928400.0
+    },
+    {
+      "cid": 9,
+      "members": 51,
+      "rep_sp": 13,
+      "rep_l2": 2109911,
+      "sub_members_counts": [
+        28,
+        16,
+        7
+      ],
+      "sub_reps": [
+        333,
+        338,
+        209
+      ],
+      "signed_impact": -6919955100.0
+    }
+  ],
+  "2": [
+    {
+      "cid": 1,
+      "members": 384,
+      "rep_sp": 95,
+      "rep_l2": 168968,
+      "sub_members_counts": [
+        259,
+        117,
+        8
+      ],
+      "sub_reps": [
+        422,
+        635,
+        1378
+      ],
+      "signed_impact": 10266274200.0
+    },
+    {
+      "cid": 13,
+      "members": 120,
+      "rep_sp": 97,
+      "rep_l2": 64722,
+      "sub_members_counts": [
+        69,
+        47,
+        4
+      ],
+      "sub_reps": [
+        263,
+        768,
+        470
+      ],
+      "signed_impact": 4831600100.0
+    },
+    {
+      "cid": 3,
+      "members": 218,
+      "rep_sp": 877,
+      "rep_l2": 204568,
+      "sub_members_counts": [
+        149,
+        62,
+        7
+      ],
+      "sub_reps": [
+        1252,
+        1163,
+        1334
+      ],
+      "signed_impact": 4160194500.0000005
+    },
+    {
+      "cid": 15,
+      "members": 60,
+      "rep_sp": 941,
+      "rep_l2": 532909,
+      "sub_members_counts": [
+        53,
+        4,
+        3
+      ],
+      "sub_reps": [
+        738,
+        267,
+        483
+      ],
+      "signed_impact": 2571613600.0
+    },
+    {
+      "cid": 6,
+      "members": 58,
+      "rep_sp": 871,
+      "rep_l2": 361244,
+      "sub_members_counts": [
+        34,
+        14,
+        10
+      ],
+      "sub_reps": [
+        142,
+        127,
+        480
+      ],
+      "signed_impact": 1556939500.0
+    },
+    {
+      "cid": 8,
+      "members": 22,
+      "rep_sp": 526,
+      "rep_l2": 736117,
+      "sub_members_counts": [
+        9,
+        8,
+        5
+      ],
+      "sub_reps": [
+        654,
+        655,
+        472
+      ],
+      "signed_impact": 1333292100.0
+    },
+    {
+      "cid": 12,
+      "members": 58,
+      "rep_sp": 1249,
+      "rep_l2": 143371,
+      "sub_members_counts": [
+        27,
+        21,
+        10
+      ],
+      "sub_reps": [
+        810,
+        1203,
+        345
+      ],
+      "signed_impact": 1245802100.0
+    },
+    {
+      "cid": 4,
+      "members": 55,
+      "rep_sp": 667,
+      "rep_l2": 391722,
+      "sub_members_counts": [
+        42,
+        9,
+        4
+      ],
+      "sub_reps": [
+        1242,
+        1117,
+        1358
+      ],
+      "signed_impact": 651034100.0
+    },
+    {
+      "cid": 2,
+      "members": 37,
+      "rep_sp": 1206,
+      "rep_l2": 124708,
+      "sub_members_counts": [
+        28,
+        4,
+        5
+      ],
+      "sub_reps": [
+        625,
+        332,
+        233
+      ],
+      "signed_impact": 596587200.0
+    },
+    {
+      "cid": 7,
+      "members": 41,
+      "rep_sp": 989,
+      "rep_l2": 670466,
+      "sub_members_counts": [
+        17,
+        15,
+        9
+      ],
+      "sub_reps": [
+        540,
+        1212,
+        712
+      ],
+      "signed_impact": 346084299.99999994
+    },
+    {
+      "cid": 10,
+      "members": 96,
+      "rep_sp": 1035,
+      "rep_l2": 682704,
+      "sub_members_counts": [
+        58,
+        30,
+        8
+      ],
+      "sub_reps": [
+        1271,
+        1034,
+        1375
+      ],
+      "signed_impact": 333832300.0000001
+    },
+    {
+      "cid": 5,
+      "members": 62,
+      "rep_sp": 362,
+      "rep_l2": 229812,
+      "sub_members_counts": [
+        26,
+        26,
+        10
+      ],
+      "sub_reps": [
+        493,
+        665,
+        428
+      ],
+      "signed_impact": -58779500.0
+    },
+    {
+      "cid": 0,
+      "members": 11,
+      "rep_sp": 1320,
+      "rep_l2": 394692,
+      "sub_members_counts": [
+        9,
+        1,
+        1
+      ],
+      "sub_reps": [
+        1370,
+        1320,
+        1322
+      ],
+      "signed_impact": -207657000.0
+    },
+    {
+      "cid": 9,
+      "members": 27,
+      "rep_sp": 242,
+      "rep_l2": 189906,
+      "sub_members_counts": [
+        19,
+        7,
+        1
+      ],
+      "sub_reps": [
+        244,
+        151,
+        246
+      ],
+      "signed_impact": -312408500.0
+    },
+    {
+      "cid": 11,
+      "members": 164,
+      "rep_sp": 121,
+      "rep_l2": 110832,
+      "sub_members_counts": [
+        116,
+        37,
+        11
+      ],
+      "sub_reps": [
+        721,
+        680,
+        803
+      ],
+      "signed_impact": -578368200.0
+    },
+    {
+      "cid": 14,
+      "members": 13,
+      "rep_sp": 1348,
+      "rep_l2": 3751813,
+      "sub_members_counts": [
+        4,
+        4,
+        5
+      ],
+      "sub_reps": [
+        249,
+        1349,
+        1352
+      ],
+      "signed_impact": -1070623099.9999999
+    }
+  ],
+  "3": [
+    {
+      "cid": 2,
+      "members": 261,
+      "rep_sp": 144,
+      "rep_l2": 43458,
+      "sub_members_counts": [
+        219,
+        38,
+        4
+      ],
+      "sub_reps": [
+        159,
+        1044,
+        217
+      ],
+      "signed_impact": 16557682600.0
+    },
+    {
+      "cid": 8,
+      "members": 67,
+      "rep_sp": 41,
+      "rep_l2": 72621,
+      "sub_members_counts": [
+        34,
+        9,
+        24
+      ],
+      "sub_reps": [
+        45,
+        1243,
+        813
+      ],
+      "signed_impact": 5906331700.0
+    },
+    {
+      "cid": 11,
+      "members": 107,
+      "rep_sp": 169,
+      "rep_l2": 244358,
+      "sub_members_counts": [
+        66,
+        35,
+        6
+      ],
+      "sub_reps": [
+        142,
+        1183,
+        655
+      ],
+      "signed_impact": 3220920000.0
+    },
+    {
+      "cid": 6,
+      "members": 5,
+      "rep_sp": 9,
+      "rep_l2": 718081,
+      "sub_members_counts": [
+        2,
+        1,
+        2
+      ],
+      "sub_reps": [
+        8,
+        9,
+        990
+      ],
+      "signed_impact": 1774115500.0
+    },
+    {
+      "cid": 3,
+      "members": 6,
+      "rep_sp": 211,
+      "rep_l2": 7366347,
+      "sub_members_counts": [
+        2,
+        1,
+        3
+      ],
+      "sub_reps": [
+        212,
+        211,
+        210
+      ],
+      "signed_impact": 1271600500.0
+    },
+    {
+      "cid": 9,
+      "members": 34,
+      "rep_sp": 1185,
+      "rep_l2": 168300,
+      "sub_members_counts": [
+        24,
+        7,
+        3
+      ],
+      "sub_reps": [
+        1221,
+        30,
+        796
+      ],
+      "signed_impact": 1266275700.0
+    },
+    {
+      "cid": 0,
+      "members": 114,
+      "rep_sp": 722,
+      "rep_l2": 586811,
+      "sub_members_counts": [
+        8,
+        105,
+        1
+      ],
+      "sub_reps": [
+        1150,
+        697,
+        213
+      ],
+      "signed_impact": 487026100.00000024
+    },
+    {
+      "cid": 18,
+      "members": 29,
+      "rep_sp": 244,
+      "rep_l2": 26416,
+      "sub_members_counts": [
+        24,
+        4,
+        1
+      ],
+      "sub_reps": [
+        224,
+        6,
+        247
+      ],
+      "signed_impact": 406947700.0
+    },
+    {
+      "cid": 16,
+      "members": 12,
+      "rep_sp": 118,
+      "rep_l2": 336688,
+      "sub_members_counts": [
+        5,
+        5,
+        2
+      ],
+      "sub_reps": [
+        175,
+        151,
+        22
+      ],
+      "signed_impact": 308266300.0
+    },
+    {
+      "cid": 4,
+      "members": 49,
+      "rep_sp": 249,
+      "rep_l2": 108433,
+      "sub_members_counts": [
+        32,
+        16,
+        1
+      ],
+      "sub_reps": [
+        249,
+        289,
+        248
+      ],
+      "signed_impact": 136098600.0
+    },
+    {
+      "cid": 13,
+      "members": 167,
+      "rep_sp": 364,
+      "rep_l2": 17993,
+      "sub_members_counts": [
+        152,
+        9,
+        6
+      ],
+      "sub_reps": [
+        324,
+        16,
+        1136
+      ],
+      "signed_impact": 69268300.0
+    },
+    {
+      "cid": 14,
+      "members": 65,
+      "rep_sp": 795,
+      "rep_l2": 11691,
+      "sub_members_counts": [
+        58,
+        3,
+        4
+      ],
+      "sub_reps": [
+        839,
+        908,
+        888
+      ],
+      "signed_impact": 25686200.0
+    },
+    {
+      "cid": 12,
+      "members": 4,
+      "rep_sp": 1039,
+      "rep_l2": 62858,
+      "sub_members_counts": [
+        2,
+        1,
+        1
+      ],
+      "sub_reps": [
+        1036,
+        1037,
+        1039
+      ],
+      "signed_impact": -3837000.0
+    },
+    {
+      "cid": 17,
+      "members": 16,
+      "rep_sp": 306,
+      "rep_l2": 98666,
+      "sub_members_counts": [
+        13,
+        2,
+        1
+      ],
+      "sub_reps": [
+        301,
+        305,
+        311
+      ],
+      "signed_impact": -47553800.0
+    },
+    {
+      "cid": 1,
+      "members": 37,
+      "rep_sp": 1236,
+      "rep_l2": 829359,
+      "sub_members_counts": [
+        10,
+        21,
+        6
+      ],
+      "sub_reps": [
+        191,
+        1268,
+        477
+      ],
+      "signed_impact": -228543100.00000012
+    },
+    {
+      "cid": 10,
+      "members": 28,
+      "rep_sp": 569,
+      "rep_l2": 3837988,
+      "sub_members_counts": [
+        2,
+        11,
+        15
+      ],
+      "sub_reps": [
+        758,
+        645,
+        568
+      ],
+      "signed_impact": -339739100.0000003
+    },
+    {
+      "cid": 5,
+      "members": 33,
+      "rep_sp": 800,
+      "rep_l2": 896121,
+      "sub_members_counts": [
+        19,
+        7,
+        7
+      ],
+      "sub_reps": [
+        1001,
+        800,
+        880
+      ],
+      "signed_impact": -913409600.0
+    },
+    {
+      "cid": 7,
+      "members": 36,
+      "rep_sp": 872,
+      "rep_l2": 4738178,
+      "sub_members_counts": [
+        2,
+        12,
+        22
+      ],
+      "sub_reps": [
+        1158,
+        882,
+        810
+      ],
+      "signed_impact": -1025044000.0000005
+    },
+    {
+      "cid": 15,
+      "members": 200,
+      "rep_sp": 963,
+      "rep_l2": 5177800,
+      "sub_members_counts": [
+        19,
+        129,
+        52
+      ],
+      "sub_reps": [
+        866,
+        481,
+        948
+      ],
+      "signed_impact": -38195737000.0
+    }
+  ],
+  "4": [
+    {
+      "cid": 10,
+      "members": 39,
+      "rep_sp": 810,
+      "rep_l2": 256337,
+      "sub_members_counts": [
+        30,
+        7,
+        2
+      ],
+      "sub_reps": [
+        784,
+        779,
+        518
+      ],
+      "signed_impact": 1625583900.0
+    },
+    {
+      "cid": 4,
+      "members": 25,
+      "rep_sp": 700,
+      "rep_l2": 146029,
+      "sub_members_counts": [
+        22,
+        2,
+        1
+      ],
+      "sub_reps": [
+        43,
+        33,
+        7
+      ],
+      "signed_impact": 1599706300.0
+    },
+    {
+      "cid": 9,
+      "members": 41,
+      "rep_sp": 797,
+      "rep_l2": 29897,
+      "sub_members_counts": [
+        28,
+        7,
+        6
+      ],
+      "sub_reps": [
+        618,
+        803,
+        629
+      ],
+      "signed_impact": 1027476100.0
+    },
+    {
+      "cid": 5,
+      "members": 152,
+      "rep_sp": 276,
+      "rep_l2": 13445,
+      "sub_members_counts": [
+        112,
+        27,
+        13
+      ],
+      "sub_reps": [
+        198,
+        178,
+        256
+      ],
+      "signed_impact": 1010485600.0
+    },
+    {
+      "cid": 2,
+      "members": 27,
+      "rep_sp": 681,
+      "rep_l2": 685237,
+      "sub_members_counts": [
+        9,
+        15,
+        3
+      ],
+      "sub_reps": [
+        842,
+        585,
+        234
+      ],
+      "signed_impact": 253430399.99999988
+    },
+    {
+      "cid": 7,
+      "members": 40,
+      "rep_sp": 806,
+      "rep_l2": 91851,
+      "sub_members_counts": [
+        36,
+        2,
+        2
+      ],
+      "sub_reps": [
+        733,
+        766,
+        171
+      ],
+      "signed_impact": 105131300.0
+    },
+    {
+      "cid": 3,
+      "members": 19,
+      "rep_sp": 19,
+      "rep_l2": 26548,
+      "sub_members_counts": [
+        15,
+        3,
+        1
+      ],
+      "sub_reps": [
+        20,
+        697,
+        16
+      ],
+      "signed_impact": 9042100.000000002
+    },
+    {
+      "cid": 1,
+      "members": 12,
+      "rep_sp": 61,
+      "rep_l2": 95567,
+      "sub_members_counts": [
+        9,
+        2,
+        1
+      ],
+      "sub_reps": [
+        60,
+        61,
+        703
+      ],
+      "signed_impact": 4324200.0
+    },
+    {
+      "cid": 6,
+      "members": 114,
+      "rep_sp": 89,
+      "rep_l2": 37974,
+      "sub_members_counts": [
+        103,
+        6,
+        5
+      ],
+      "sub_reps": [
+        116,
+        707,
+        711
+      ],
+      "signed_impact": -44634600.0
+    },
+    {
+      "cid": 11,
+      "members": 193,
+      "rep_sp": 846,
+      "rep_l2": 728274,
+      "sub_members_counts": [
+        143,
+        37,
+        13
+      ],
+      "sub_reps": [
+        851,
+        646,
+        586
+      ],
+      "signed_impact": -366902100.0000005
+    },
+    {
+      "cid": 8,
+      "members": 19,
+      "rep_sp": 302,
+      "rep_l2": 4107457,
+      "sub_members_counts": [
+        4,
+        4,
+        11
+      ],
+      "sub_reps": [
+        11,
+        232,
+        308
+      ],
+      "signed_impact": -612182299.9999999
+    },
+    {
+      "cid": 0,
+      "members": 212,
+      "rep_sp": 432,
+      "rep_l2": 764956,
+      "sub_members_counts": [
+        22,
+        189,
+        1
+      ],
+      "sub_reps": [
+        752,
+        473,
+        502
+      ],
+      "signed_impact": -1693876700.0000012
+    }
+  ],
+  "5": [
+    {
+      "cid": 8,
+      "members": 127,
+      "rep_sp": 972,
+      "rep_l2": 214176,
+      "sub_members_counts": [
+        97,
+        23,
+        7
+      ],
+      "sub_reps": [
+        11,
+        924,
+        446
+      ],
+      "signed_impact": 6511779300.0
+    },
+    {
+      "cid": 13,
+      "members": 135,
+      "rep_sp": 313,
+      "rep_l2": 187785,
+      "sub_members_counts": [
+        77,
+        7,
+        51
+      ],
+      "sub_reps": [
+        410,
+        398,
+        686
+      ],
+      "signed_impact": 4369931700.0
+    },
+    {
+      "cid": 10,
+      "members": 77,
+      "rep_sp": 793,
+      "rep_l2": 13131,
+      "sub_members_counts": [
+        29,
+        1,
+        47
+      ],
+      "sub_reps": [
+        786,
+        796,
+        808
+      ],
+      "signed_impact": 4021857700.0
+    },
+    {
+      "cid": 19,
+      "members": 21,
+      "rep_sp": 12,
+      "rep_l2": 696480,
+      "sub_members_counts": [
+        18,
+        2,
+        1
+      ],
+      "sub_reps": [
+        25,
+        32,
+        31
+      ],
+      "signed_impact": 3070291100.0
+    },
+    {
+      "cid": 3,
+      "members": 123,
+      "rep_sp": 502,
+      "rep_l2": 1069531,
+      "sub_members_counts": [
+        1,
+        71,
+        51
+      ],
+      "sub_reps": [
+        954,
+        514,
+        564
+      ],
+      "signed_impact": 2458582300.0000005
+    },
+    {
+      "cid": 12,
+      "members": 13,
+      "rep_sp": 965,
+      "rep_l2": 186190,
+      "sub_members_counts": [
+        7,
+        2,
+        4
+      ],
+      "sub_reps": [
+        773,
+        889,
+        572
+      ],
+      "signed_impact": 1505452800.0
+    },
+    {
+      "cid": 20,
+      "members": 19,
+      "rep_sp": 950,
+      "rep_l2": 460316,
+      "sub_members_counts": [
+        12,
+        3,
+        4
+      ],
+      "sub_reps": [
+        963,
+        765,
+        587
+      ],
+      "signed_impact": 1329099700.0
+    },
+    {
+      "cid": 18,
+      "members": 44,
+      "rep_sp": 715,
+      "rep_l2": 435553,
+      "sub_members_counts": [
+        36,
+        6,
+        2
+      ],
+      "sub_reps": [
+        888,
+        767,
+        705
+      ],
+      "signed_impact": 1118833000.0
+    },
+    {
+      "cid": 16,
+      "members": 24,
+      "rep_sp": 951,
+      "rep_l2": 588436,
+      "sub_members_counts": [
+        14,
+        7,
+        3
+      ],
+      "sub_reps": [
+        976,
+        907,
+        576
+      ],
+      "signed_impact": 401076200.0
+    },
+    {
+      "cid": 6,
+      "members": 30,
+      "rep_sp": 87,
+      "rep_l2": 185224,
+      "sub_members_counts": [
+        28,
+        1,
+        1
+      ],
+      "sub_reps": [
+        82,
+        100,
+        71
+      ],
+      "signed_impact": 256021600.0
+    },
+    {
+      "cid": 0,
+      "members": 27,
+      "rep_sp": 873,
+      "rep_l2": 1704,
+      "sub_members_counts": [
+        16,
+        6,
+        5
+      ],
+      "sub_reps": [
+        871,
+        864,
+        883
+      ],
+      "signed_impact": 150188200.0
+    },
+    {
+      "cid": 4,
+      "members": 28,
+      "rep_sp": 64,
+      "rep_l2": 26689,
+      "sub_members_counts": [
+        16,
+        10,
+        2
+      ],
+      "sub_reps": [
+        58,
+        62,
+        43
+      ],
+      "signed_impact": 120271900.0
+    },
+    {
+      "cid": 17,
+      "members": 20,
+      "rep_sp": 729,
+      "rep_l2": 37343,
+      "sub_members_counts": [
+        2,
+        17,
+        1
+      ],
+      "sub_reps": [
+        735,
+        738,
+        374
+      ],
+      "signed_impact": 120138100.0
+    },
+    {
+      "cid": 7,
+      "members": 155,
+      "rep_sp": 245,
+      "rep_l2": 11259,
+      "sub_members_counts": [
+        151,
+        2,
+        2
+      ],
+      "sub_reps": [
+        137,
+        144,
+        161
+      ],
+      "signed_impact": 91311900.0
+    },
+    {
+      "cid": 2,
+      "members": 18,
+      "rep_sp": 113,
+      "rep_l2": 90918,
+      "sub_members_counts": [
+        13,
+        3,
+        2
+      ],
+      "sub_reps": [
+        106,
+        113,
+        102
+      ],
+      "signed_impact": 4212800.0
+    },
+    {
+      "cid": 14,
+      "members": 15,
+      "rep_sp": 899,
+      "rep_l2": 34134,
+      "sub_members_counts": [
+        3,
+        5,
+        7
+      ],
+      "sub_reps": [
+        903,
+        899,
+        891
+      ],
+      "signed_impact": 356500.0000000022
+    },
+    {
+      "cid": 15,
+      "members": 23,
+      "rep_sp": 388,
+      "rep_l2": 626893,
+      "sub_members_counts": [
+        1,
+        10,
+        12
+      ],
+      "sub_reps": [
+        902,
+        393,
+        382
+      ],
+      "signed_impact": -182003800.00000006
+    },
+    {
+      "cid": 9,
+      "members": 30,
+      "rep_sp": 354,
+      "rep_l2": 4099032,
+      "sub_members_counts": [
+        5,
+        24,
+        1
+      ],
+      "sub_reps": [
+        574,
+        356,
+        37
+      ],
+      "signed_impact": -210752900.0
+    },
+    {
+      "cid": 1,
+      "members": 65,
+      "rep_sp": 599,
+      "rep_l2": 4235093,
+      "sub_members_counts": [
+        15,
+        28,
+        22
+      ],
+      "sub_reps": [
+        920,
+        600,
+        627
+      ],
+      "signed_impact": -4588443200.000002
+    }
+  ],
+  "6": [
+    {
+      "cid": 0,
+      "members": 265,
+      "rep_sp": 1241,
+      "rep_l2": 28008,
+      "sub_members_counts": [
+        59,
+        174,
+        32
+      ],
+      "sub_reps": [
+        1061,
+        951,
+        643
+      ],
+      "signed_impact": 118999597700.0
+    },
+    {
+      "cid": 3,
+      "members": 277,
+      "rep_sp": 1330,
+      "rep_l2": 244516,
+      "sub_members_counts": [
+        204,
+        52,
+        21
+      ],
+      "sub_reps": [
+        1349,
+        136,
+        1086
+      ],
+      "signed_impact": 11383998900.0
+    },
+    {
+      "cid": 11,
+      "members": 25,
+      "rep_sp": 1101,
+      "rep_l2": 300760,
+      "sub_members_counts": [
+        17,
+        2,
+        6
+      ],
+      "sub_reps": [
+        1226,
+        197,
+        196
+      ],
+      "signed_impact": 10830701600.0
+    },
+    {
+      "cid": 1,
+      "members": 129,
+      "rep_sp": 1130,
+      "rep_l2": 25426,
+      "sub_members_counts": [
+        40,
+        15,
+        74
+      ],
+      "sub_reps": [
+        1179,
+        95,
+        1176
+      ],
+      "signed_impact": 8201998000.0
+    },
+    {
+      "cid": 10,
+      "members": 22,
+      "rep_sp": 183,
+      "rep_l2": 711621,
+      "sub_members_counts": [
+        1,
+        16,
+        5
+      ],
+      "sub_reps": [
+        168,
+        175,
+        1084
+      ],
+      "signed_impact": 2987784800.0
+    },
+    {
+      "cid": 7,
+      "members": 39,
+      "rep_sp": 92,
+      "rep_l2": 295632,
+      "sub_members_counts": [
+        24,
+        10,
+        5
+      ],
+      "sub_reps": [
+        109,
+        1109,
+        714
+      ],
+      "signed_impact": 2287827700.0
+    },
+    {
+      "cid": 13,
+      "members": 38,
+      "rep_sp": 263,
+      "rep_l2": 209183,
+      "sub_members_counts": [
+        35,
+        2,
+        1
+      ],
+      "sub_reps": [
+        271,
+        241,
+        1296
+      ],
+      "signed_impact": 676316500.0
+    },
+    {
+      "cid": 9,
+      "members": 29,
+      "rep_sp": 1315,
+      "rep_l2": 754270,
+      "sub_members_counts": [
+        15,
+        11,
+        3
+      ],
+      "sub_reps": [
+        1308,
+        1070,
+        1081
+      ],
+      "signed_impact": 672797900.0
+    },
+    {
+      "cid": 4,
+      "members": 224,
+      "rep_sp": 449,
+      "rep_l2": 10037,
+      "sub_members_counts": [
+        214,
+        5,
+        5
+      ],
+      "sub_reps": [
+        344,
+        122,
+        1104
+      ],
+      "signed_impact": 563841700.0
+    },
+    {
+      "cid": 14,
+      "members": 36,
+      "rep_sp": 235,
+      "rep_l2": 27404,
+      "sub_members_counts": [
+        32,
+        3,
+        1
+      ],
+      "sub_reps": [
+        235,
+        13,
+        240
+      ],
+      "signed_impact": 322425900.0
+    },
+    {
+      "cid": 8,
+      "members": 22,
+      "rep_sp": 289,
+      "rep_l2": 87490,
+      "sub_members_counts": [
+        16,
+        4,
+        2
+      ],
+      "sub_reps": [
+        280,
+        279,
+        277
+      ],
+      "signed_impact": 21641500.0
+    },
+    {
+      "cid": 12,
+      "members": 41,
+      "rep_sp": 602,
+      "rep_l2": 4150269,
+      "sub_members_counts": [
+        2,
+        5,
+        34
+      ],
+      "sub_reps": [
+        510,
+        830,
+        596
+      ],
+      "signed_impact": -919412700.0000007
+    },
+    {
+      "cid": 5,
+      "members": 121,
+      "rep_sp": 803,
+      "rep_l2": 1780172,
+      "sub_members_counts": [
+        8,
+        64,
+        49
+      ],
+      "sub_reps": [
+        56,
+        759,
+        810
+      ],
+      "signed_impact": -1302621300.0000002
+    },
+    {
+      "cid": 6,
+      "members": 87,
+      "rep_sp": 860,
+      "rep_l2": 3761599,
+      "sub_members_counts": [
+        25,
+        5,
+        57
+      ],
+      "sub_reps": [
+        1275,
+        66,
+        902
+      ],
+      "signed_impact": -10130768299.999998
+    }
+  ],
+  "7": [
+    {
+      "cid": 11,
+      "members": 209,
+      "rep_sp": 1351,
+      "rep_l2": 902092,
+      "sub_members_counts": [
+        30,
+        72,
+        107
+      ],
+      "sub_reps": [
+        1333,
+        1475,
+        1533
+      ],
+      "signed_impact": 43933373999.99999
+    },
+    {
+      "cid": 3,
+      "members": 231,
+      "rep_sp": 1654,
+      "rep_l2": 178893,
+      "sub_members_counts": [
+        146,
+        62,
+        23
+      ],
+      "sub_reps": [
+        481,
+        1169,
+        1381
+      ],
+      "signed_impact": 24895190700.0
+    },
+    {
+      "cid": 16,
+      "members": 7,
+      "rep_sp": 318,
+      "rep_l2": 7682648,
+      "sub_members_counts": [
+        2,
+        1,
+        4
+      ],
+      "sub_reps": [
+        318,
+        847,
+        317
+      ],
+      "signed_impact": 3976961500.0
+    },
+    {
+      "cid": 18,
+      "members": 28,
+      "rep_sp": 1610,
+      "rep_l2": 102611,
+      "sub_members_counts": [
+        17,
+        7,
+        4
+      ],
+      "sub_reps": [
+        1319,
+        1613,
+        1104
+      ],
+      "signed_impact": 2523725200.0
+    },
+    {
+      "cid": 14,
+      "members": 54,
+      "rep_sp": 379,
+      "rep_l2": 26265,
+      "sub_members_counts": [
+        50,
+        3,
+        1
+      ],
+      "sub_reps": [
+        375,
+        442,
+        1106
+      ],
+      "signed_impact": 1394961600.0
+    },
+    {
+      "cid": 15,
+      "members": 38,
+      "rep_sp": 1141,
+      "rep_l2": 216212,
+      "sub_members_counts": [
+        17,
+        19,
+        2
+      ],
+      "sub_reps": [
+        1131,
+        1150,
+        978
+      ],
+      "signed_impact": 1126945800.0
+    },
+    {
+      "cid": 1,
+      "members": 64,
+      "rep_sp": 862,
+      "rep_l2": 3848732,
+      "sub_members_counts": [
+        2,
+        35,
+        27
+      ],
+      "sub_reps": [
+        1006,
+        873,
+        1001
+      ],
+      "signed_impact": 1126418299.9999998
+    },
+    {
+      "cid": 9,
+      "members": 61,
+      "rep_sp": 82,
+      "rep_l2": 682994,
+      "sub_members_counts": [
+        2,
+        57,
+        2
+      ],
+      "sub_reps": [
+        249,
+        73,
+        310
+      ],
+      "signed_impact": 633257299.9999998
+    },
+    {
+      "cid": 12,
+      "members": 19,
+      "rep_sp": 1010,
+      "rep_l2": 628698,
+      "sub_members_counts": [
+        9,
+        7,
+        3
+      ],
+      "sub_reps": [
+        1648,
+        1595,
+        1011
+      ],
+      "signed_impact": 503273800.0
+    },
+    {
+      "cid": 13,
+      "members": 12,
+      "rep_sp": 1306,
+      "rep_l2": 371476,
+      "sub_members_counts": [
+        8,
+        2,
+        2
+      ],
+      "sub_reps": [
+        1305,
+        1279,
+        319
+      ],
+      "signed_impact": 349039700.0
+    },
+    {
+      "cid": 8,
+      "members": 248,
+      "rep_sp": 14,
+      "rep_l2": 740307,
+      "sub_members_counts": [
+        69,
+        90,
+        89
+      ],
+      "sub_reps": [
+        141,
+        153,
+        263
+      ],
+      "signed_impact": 145103600.00000006
+    },
+    {
+      "cid": 6,
+      "members": 55,
+      "rep_sp": 414,
+      "rep_l2": 175051,
+      "sub_members_counts": [
+        24,
+        29,
+        2
+      ],
+      "sub_reps": [
+        428,
+        432,
+        386
+      ],
+      "signed_impact": 114547099.99999994
+    },
+    {
+      "cid": 4,
+      "members": 148,
+      "rep_sp": 681,
+      "rep_l2": 10182,
+      "sub_members_counts": [
+        132,
+        13,
+        3
+      ],
+      "sub_reps": [
+        684,
+        530,
+        514
+      ],
+      "signed_impact": 42716799.99999999
+    },
+    {
+      "cid": 2,
+      "members": 134,
+      "rep_sp": 590,
+      "rep_l2": 22156,
+      "sub_members_counts": [
+        47,
+        86,
+        1
+      ],
+      "sub_reps": [
+        565,
+        736,
+        740
+      ],
+      "signed_impact": 6314600.000000015
+    },
+    {
+      "cid": 7,
+      "members": 31,
+      "rep_sp": 451,
+      "rep_l2": 50352,
+      "sub_members_counts": [
+        27,
+        2,
+        2
+      ],
+      "sub_reps": [
+        462,
+        458,
+        444
+      ],
+      "signed_impact": -4941600.0
+    },
+    {
+      "cid": 5,
+      "members": 80,
+      "rep_sp": 1193,
+      "rep_l2": 11178845,
+      "sub_members_counts": [
+        3,
+        7,
+        70
+      ],
+      "sub_reps": [
+        1552,
+        1263,
+        1192
+      ],
+      "signed_impact": -2976876099.9999967
+    },
+    {
+      "cid": 0,
+      "members": 43,
+      "rep_sp": 1024,
+      "rep_l2": 5292821,
+      "sub_members_counts": [
+        14,
+        18,
+        11
+      ],
+      "sub_reps": [
+        1307,
+        1034,
+        1042
+      ],
+      "signed_impact": -6582363600.000001
+    },
+    {
+      "cid": 17,
+      "members": 193,
+      "rep_sp": 946,
+      "rep_l2": 6102144,
+      "sub_members_counts": [
+        32,
+        131,
+        30
+      ],
+      "sub_reps": [
+        1578,
+        962,
+        928
+      ],
+      "signed_impact": -21630801500.000004
+    }
+  ],
+  "8": [
+    {
+      "cid": 14,
+      "members": 282,
+      "rep_sp": 694,
+      "rep_l2": 468160,
+      "sub_members_counts": [
+        172,
+        52,
+        58
+      ],
+      "sub_reps": [
+        10,
+        1029,
+        656
+      ],
+      "signed_impact": 23297587700.0
+    },
+    {
+      "cid": 5,
+      "members": 95,
+      "rep_sp": 1432,
+      "rep_l2": 27004,
+      "sub_members_counts": [
+        39,
+        43,
+        13
+      ],
+      "sub_reps": [
+        1570,
+        1450,
+        826
+      ],
+      "signed_impact": 13848308500.0
+    },
+    {
+      "cid": 9,
+      "members": 7,
+      "rep_sp": 123,
+      "rep_l2": 1319882,
+      "sub_members_counts": [
+        3,
+        2,
+        2
+      ],
+      "sub_reps": [
+        125,
+        1019,
+        1255
+      ],
+      "signed_impact": 1803959900.0
+    },
+    {
+      "cid": 4,
+      "members": 20,
+      "rep_sp": 1573,
+      "rep_l2": 651635,
+      "sub_members_counts": [
+        14,
+        5,
+        1
+      ],
+      "sub_reps": [
+        1573,
+        824,
+        1027
+      ],
+      "signed_impact": 594766600.0
+    },
+    {
+      "cid": 11,
+      "members": 19,
+      "rep_sp": 137,
+      "rep_l2": 149235,
+      "sub_members_counts": [
+        14,
+        2,
+        3
+      ],
+      "sub_reps": [
+        135,
+        126,
+        1026
+      ],
+      "signed_impact": 496964600.0
+    },
+    {
+      "cid": 6,
+      "members": 81,
+      "rep_sp": 857,
+      "rep_l2": 938003,
+      "sub_members_counts": [
+        1,
+        79,
+        1
+      ],
+      "sub_reps": [
+        1545,
+        860,
+        830
+      ],
+      "signed_impact": 207242200.00000042
+    },
+    {
+      "cid": 7,
+      "members": 184,
+      "rep_sp": 313,
+      "rep_l2": 16892,
+      "sub_members_counts": [
+        177,
+        4,
+        3
+      ],
+      "sub_reps": [
+        266,
+        1525,
+        1532
+      ],
+      "signed_impact": 160910600.00000003
+    },
+    {
+      "cid": 15,
+      "members": 202,
+      "rep_sp": 390,
+      "rep_l2": 8188,
+      "sub_members_counts": [
+        127,
+        66,
+        9
+      ],
+      "sub_reps": [
+        365,
+        249,
+        1531
+      ],
+      "signed_impact": 43027100.0
+    },
+    {
+      "cid": 0,
+      "members": 22,
+      "rep_sp": 37,
+      "rep_l2": 25938,
+      "sub_members_counts": [
+        1,
+        10,
+        11
+      ],
+      "sub_reps": [
+        46,
+        35,
+        34
+      ],
+      "signed_impact": 558899.9999999988
+    },
+    {
+      "cid": 10,
+      "members": 70,
+      "rep_sp": 87,
+      "rep_l2": 149363,
+      "sub_members_counts": [
+        44,
+        25,
+        1
+      ],
+      "sub_reps": [
+        91,
+        65,
+        54
+      ],
+      "signed_impact": -12306200.000000015
+    },
+    {
+      "cid": 3,
+      "members": 108,
+      "rep_sp": 917,
+      "rep_l2": 862595,
+      "sub_members_counts": [
+        2,
+        48,
+        58
+      ],
+      "sub_reps": [
+        1543,
+        960,
+        967
+      ],
+      "signed_impact": -16746300.00000009
+    },
+    {
+      "cid": 8,
+      "members": 41,
+      "rep_sp": 1286,
+      "rep_l2": 9107566,
+      "sub_members_counts": [
+        1,
+        6,
+        34
+      ],
+      "sub_reps": [
+        1540,
+        1284,
+        1289
+      ],
+      "signed_impact": -653613299.9999993
+    },
+    {
+      "cid": 12,
+      "members": 5,
+      "rep_sp": 25,
+      "rep_l2": 4871066,
+      "sub_members_counts": [
+        1,
+        2,
+        2
+      ],
+      "sub_reps": [
+        1523,
+        1377,
+        24
+      ],
+      "signed_impact": -998560800
+    },
+    {
+      "cid": 1,
+      "members": 273,
+      "rep_sp": 718,
+      "rep_l2": 9726869,
+      "sub_members_counts": [
+        59,
+        40,
+        174
+      ],
+      "sub_reps": [
+        538,
+        608,
+        1468
+      ],
+      "signed_impact": -1135478299.9999924
+    },
+    {
+      "cid": 13,
+      "members": 31,
+      "rep_sp": 1357,
+      "rep_l2": 9848968,
+      "sub_members_counts": [
+        6,
+        8,
+        17
+      ],
+      "sub_reps": [
+        1023,
+        1361,
+        1341
+      ],
+      "signed_impact": -2795489800.000001
+    },
+    {
+      "cid": 2,
+      "members": 143,
+      "rep_sp": 1134,
+      "rep_l2": 8712284,
+      "sub_members_counts": [
+        19,
+        91,
+        33
+      ],
+      "sub_reps": [
+        1400,
+        1168,
+        1072
+      ],
+      "signed_impact": -15424045999.99999
+    }
+  ],
+  "9": [
+    {
+      "cid": 11,
+      "members": 154,
+      "rep_sp": 139,
+      "rep_l2": 106331,
+      "sub_members_counts": [
+        124,
+        23,
+        7
+      ],
+      "sub_reps": [
+        532,
+        311,
+        280
+      ],
+      "signed_impact": 2345091100.0
+    },
+    {
+      "cid": 9,
+      "members": 61,
+      "rep_sp": 71,
+      "rep_l2": 70355,
+      "sub_members_counts": [
+        46,
+        9,
+        6
+      ],
+      "sub_reps": [
+        3,
+        35,
+        237
+      ],
+      "signed_impact": 1165860900.0
+    },
+    {
+      "cid": 2,
+      "members": 29,
+      "rep_sp": 75,
+      "rep_l2": 221543,
+      "sub_members_counts": [
+        19,
+        8,
+        2
+      ],
+      "sub_reps": [
+        460,
+        501,
+        229
+      ],
+      "signed_impact": 414807000.0
+    },
+    {
+      "cid": 1,
+      "members": 17,
+      "rep_sp": 193,
+      "rep_l2": 268740,
+      "sub_members_counts": [
+        2,
+        8,
+        7
+      ],
+      "sub_reps": [
+        150,
+        169,
+        323
+      ],
+      "signed_impact": 184849500.0
+    },
+    {
+      "cid": 3,
+      "members": 27,
+      "rep_sp": 190,
+      "rep_l2": 448218,
+      "sub_members_counts": [
+        7,
+        13,
+        7
+      ],
+      "sub_reps": [
+        157,
+        535,
+        141
+      ],
+      "signed_impact": 173884800.0
+    },
+    {
+      "cid": 4,
+      "members": 6,
+      "rep_sp": 309,
+      "rep_l2": 142722,
+      "sub_members_counts": [
+        2,
+        3,
+        1
+      ],
+      "sub_reps": [
+        255,
+        308,
+        272
+      ],
+      "signed_impact": 132483300.0
+    },
+    {
+      "cid": 12,
+      "members": 15,
+      "rep_sp": 50,
+      "rep_l2": 183608,
+      "sub_members_counts": [
+        6,
+        7,
+        2
+      ],
+      "sub_reps": [
+        44,
+        136,
+        60
+      ],
+      "signed_impact": 101450000.00000003
+    },
+    {
+      "cid": 13,
+      "members": 8,
+      "rep_sp": 302,
+      "rep_l2": 32624,
+      "sub_members_counts": [
+        2,
+        2,
+        4
+      ],
+      "sub_reps": [
+        303,
+        302,
+        304
+      ],
+      "signed_impact": 66514100.0
+    },
+    {
+      "cid": 8,
+      "members": 7,
+      "rep_sp": 268,
+      "rep_l2": 192698,
+      "sub_members_counts": [
+        3,
+        1,
+        3
+      ],
+      "sub_reps": [
+        266,
+        267,
+        268
+      ],
+      "signed_impact": -44917400.0
+    },
+    {
+      "cid": 6,
+      "members": 20,
+      "rep_sp": 258,
+      "rep_l2": 661270,
+      "sub_members_counts": [
+        1,
+        11,
+        8
+      ],
+      "sub_reps": [
+        208,
+        446,
+        359
+      ],
+      "signed_impact": -54570900.00000006
+    },
+    {
+      "cid": 7,
+      "members": 8,
+      "rep_sp": 26,
+      "rep_l2": 584577,
+      "sub_members_counts": [
+        1,
+        3,
+        4
+      ],
+      "sub_reps": [
+        192,
+        263,
+        26
+      ],
+      "signed_impact": -82171800.0
+    },
+    {
+      "cid": 0,
+      "members": 165,
+      "rep_sp": 394,
+      "rep_l2": 239152,
+      "sub_members_counts": [
+        81,
+        62,
+        22
+      ],
+      "sub_reps": [
+        209,
+        99,
+        18
+      ],
+      "signed_impact": -464520999.9999999
+    },
+    {
+      "cid": 5,
+      "members": 25,
+      "rep_sp": 256,
+      "rep_l2": 483206,
+      "sub_members_counts": [
+        12,
+        9,
+        4
+      ],
+      "sub_reps": [
+        24,
+        250,
+        276
+      ],
+      "signed_impact": -632939700.0
+    }
+  ]
+}

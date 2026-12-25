@@ -108,16 +108,18 @@ if echo "$cmd_clean" | grep -qE ' [<] [^ ]+'; then
   stdin_redirect=$(echo "$cmd_clean" | awk 'match($0, / [<] [^ ]+/) { print substr($0, RSTART+3, RLENGTH-3); exit }')
   cmd_clean="$cmd_no_stdin"
 fi
-cmd_suffix=$(echo "$cmd_clean" | awk '{$1=""; sub(/^[ \t]+/, ""); print}')
-cmd_suffix_noL=$(echo "$cmd_suffix" | awk '{gsub(/^-L [^ ]* /, ""); gsub(/^[ \t]+/, ""); print}')
-
-# Pass to QEMU: guest binary + args. If specinvoke already wrapped with QEMU, drop first word; else keep full command.
+# Pass to QEMU: guest binary + args. specinvoke emits "qemu-riscv64 <qemu-flags>
+# <guest> <args>". Match the launcher by basename (QEMU may be an absolute path
+# while specinvoke records the bare "qemu-riscv64"); otherwise the launcher token
+# leaks in as the guest program and qemu exits 1. Then strip every "-L <path>"
+# (recorded sysroot may not exist here; our own QEMU_FLAGS supplies the correct one).
 first_word=$(printf '%s\n' "$cmd_clean" | awk '{print $1; exit}')
-if [ "$first_word" = "$QEMU" ]; then
-  cmd_for_qemu="$cmd_suffix_noL"
+if [ "$(basename "$first_word")" = "$(basename "$QEMU")" ]; then
+  cmd_body=$(echo "$cmd_clean" | awk '{$1=""; sub(/^[ \t]+/, ""); print}')
 else
-  cmd_for_qemu=$(echo "$cmd_clean" | awk '{gsub(/ -L [^ ]+/, ""); print}')
+  cmd_body="$cmd_clean"
 fi
+cmd_for_qemu=$(echo "$cmd_body" | awk '{gsub(/-L +[^ ]+ */, ""); print}')
 
 # Set up environment
 sniper_vm_ld_path="$SNIPER_SIM_LD_PATH"

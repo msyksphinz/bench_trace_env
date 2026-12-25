@@ -1,0 +1,9 @@
+462.libquantum|libquantum_base.gcc|143 25|
+471.omnetpp|omnetpp_base.gcc|omnetpp.ini|
+456.hmmer|hmmer_base.gcc|--fixed 0 --mean 425 --num 85000 --sd 300 --seed 0 leng100.hmm|
+473.astar|astar_base.gcc|BigLakes1024.cfg|
+401.bzip2|bzip2_base.gcc|input.program 10|
+464.h264ref|h264ref_base.gcc|-d foreman_train_encoder_baseline.cfg|
+445.gobmk|gobmk_base.gcc|--quiet --mode gtp|arb.tst
+483.xalancbmk|Xalan_base.gcc|-v allbooks.xml xalanc.xsl|
+400.perlbench|perlbench_base.gcc|-I. -I./lib scrabbl.pl|scrabbl.in

@@ -1,0 +1,38 @@
+458.sjeng|sjeng_base.gcc|train.txt|
+462.libquantum|libquantum_base.gcc|143 25|
+471.omnetpp|omnetpp_base.gcc|omnetpp.ini|
+456.hmmer|hmmer_base.gcc|--fixed 0 --mean 425 --num 85000 --sd 300 --seed 0 leng100.hmm|
+473.astar|astar_base.gcc|BigLakes1024.cfg|
+401.bzip2|bzip2_base.gcc|input.program 10|
+464.h264ref|h264ref_base.gcc|-d foreman_train_encoder_baseline.cfg|
+445.gobmk|gobmk_base.gcc|--quiet --mode gtp|arb.tst
+483.xalancbmk|Xalan_base.gcc|-v allbooks.xml xalanc.xsl|
+400.perlbench|perlbench_base.gcc|-I. -I./lib scrabbl.pl|scrabbl.in
+gapbfs|bfs|-f g20.sg -n 100|
+gapcc|cc|-f g20.sg -n 30|
+gapbc|bc|-f g20.sg -n 4|
+gapsssp|sssp|-f g20w.wsg -n 8|
+gappr|pr|-f g20.sg -n 2|
+gaptc|tc|-f g18.sg -n 1|
+gaproadbfs|bfs|-f road_fla.sg -n 40|
+gaproadsssp|sssp|-f road_fla.wsg -n 20|
+gaproadbc|bc|-f road_fla.sg -n 20|
+gaproadcc|cc|-f road_fla.sg -n 40|
+gaproadpr|pr|-f road_fla.sg -n 4|
+gaproadtc|tc|-f road_fla_u.sg -n 84|
+gapurbfs|bfs|-f u20.sg -n 100|
+gapurcc|cc|-f u20.sg -n 30|
+gapurbc|bc|-f u20.sg -n 4|
+gapursssp|sssp|-f u20w.wsg -n 8|
+gapurpr|pr|-f u20.sg -n 4|
+gapurtc|tc|-f u18.sg -n 7|
+gapusabfs|bfs|-f road_usa.sg -n 2|
+gapusacc|cc|-f road_usa.sg -n 2|
+gapusabc|bc|-f road_usa.sg -n 1|
+gapusasssp|sssp|-f road_usa.wsg -n 1|
+gapusapr|pr|-f road_usa.sg -n 1|
+gapusatc|tc|-f road_usa_u.sg -n 4|
+gaptwbfs|bfs|-f twitter.sg -n 1|
+gaptwcc|cc|-f twitter.sg -n 1|
+gapwebbfs|bfs|-f web.sg -n 1|
+gapwebcc|cc|-f web.sg -n 1|

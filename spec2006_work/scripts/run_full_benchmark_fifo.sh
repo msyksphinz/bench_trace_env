@@ -27,6 +27,11 @@ fi
 benchmark="$1"
 subcmd="$2"
 
+# Optional: bound the detailed region (instructions). Default = effectively
+# unbounded (full run). Override (e.g. DETAILED_TARGET=20000000) for a quick
+# smoke test of the QEMU->FIFO->Sniper path.
+DETAILED_TARGET="${DETAILED_TARGET:-9999999999999999}"
+
 # ---- required environment variables ----------------------------------------
 : "${SPEC_ROOT:?SPEC_ROOT is required}"
 : "${SPECINVOKE:?SPECINVOKE is required}"
@@ -109,15 +114,22 @@ if echo "$cmd_clean" | grep -qE ' [<] [^ ]+'; then
   stdin_redirect=$(echo "$cmd_clean" | awk 'match($0, / [<] [^ ]+/) { print substr($0, RSTART+3, RLENGTH-3); exit }')
   cmd_clean="$cmd_no_stdin"
 fi
-cmd_suffix=$(echo "$cmd_clean" | awk '{$1=""; sub(/^[ \t]+/, ""); print}')
-cmd_suffix_noL=$(echo "$cmd_suffix" | awk '{gsub(/^-L [^ ]* /, ""); gsub(/^[ \t]+/, ""); print}')
-
 first_word=$(printf '%s\n' "$cmd_clean" | awk '{print $1; exit}')
-if [ "$first_word" = "$QEMU" ]; then
-  cmd_for_qemu="$cmd_suffix_noL"
+# specinvoke emits "qemu-riscv64 <qemu-flags> <guest> <guest-args>". We re-run
+# the guest under OUR ${QEMU} + plugin, so drop the leading qemu launcher.
+# Match by basename, not full path: ${QEMU} may be an absolute path while
+# specinvoke records the bare "qemu-riscv64" (e.g. when qemu is not on PATH in
+# this container). Otherwise the launcher token leaks in as the guest program
+# and qemu exits 1 (after writing only the SIFT header).
+if [ "$(basename "$first_word")" = "$(basename "$QEMU")" ]; then
+  cmd_body=$(echo "$cmd_clean" | awk '{$1=""; sub(/^[ \t]+/, ""); print}')
 else
-  cmd_for_qemu=$(echo "$cmd_clean" | awk '{gsub(/ -L [^ ]+/, ""); print}')
+  cmd_body="$cmd_clean"
 fi
+# Strip every "-L <path>" from the recorded command: the recorded sysroot path
+# (e.g. /riscv-linux/sysroot) may not exist in this container, and our own
+# ${QEMU_FLAGS} already supplies the correct -L. Keep other qemu flags (-s ...).
+cmd_for_qemu=$(echo "$cmd_body" | awk '{gsub(/-L +[^ ]+ */, ""); print}')
 
 # ---- create FIFO ------------------------------------------------------------
 fifo_tmpdir="$(mktemp -d /tmp/sniper_fifo_XXXXXX)"
@@ -195,7 +207,7 @@ if [ -n "$stdin_redirect" ]; then
     LD_PRELOAD= \
     QEMU_CPU="${QEMU_CPU_OPTIONS}" \
     "${QEMU}" ${QEMU_FLAGS} \
-      -plugin "${QEMU_FRONTEND_PLUGIN}",verbose=on,response_files=off,fast_forward_target=0,detailed_target=9999999999999999,output_file="${FIFO_PREFIX}.app0.th0" \
+      -plugin "${QEMU_FRONTEND_PLUGIN}",verbose=on,response_files=off,fast_forward_target=0,detailed_target=${DETAILED_TARGET},output_file="${FIFO_PREFIX}.app0.th0" \
       ${cmd_for_qemu} \
     0< "${stdin_redirect}" \
   ) > "${QEMU_LOG}" 2>&1 || QEMU_EXIT=$?
@@ -211,7 +223,7 @@ else
     LD_PRELOAD= \
     QEMU_CPU="${QEMU_CPU_OPTIONS}" \
     "${QEMU}" ${QEMU_FLAGS} \
-      -plugin "${QEMU_FRONTEND_PLUGIN}",verbose=on,response_files=off,fast_forward_target=0,detailed_target=9999999999999999,output_file="${FIFO_PREFIX}.app0.th0" \
+      -plugin "${QEMU_FRONTEND_PLUGIN}",verbose=on,response_files=off,fast_forward_target=0,detailed_target=${DETAILED_TARGET},output_file="${FIFO_PREFIX}.app0.th0" \
       ${cmd_for_qemu} \
   ) > "${QEMU_LOG}" 2>&1 || QEMU_EXIT=$?
 fi
